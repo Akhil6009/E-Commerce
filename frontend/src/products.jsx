@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { useOutletContext } from 'react-router'
 import axios from 'axios'
+import { API_BASE_URL } from './config'
 import {
   Table,
   Button,
@@ -24,8 +25,7 @@ import {
 } from '@ant-design/icons'
 
 const { Title } = Typography
-const API_URL = 'http://127.0.0.1:8000/products/'
-
+const API_URL = `${API_BASE_URL}/products/`
 function Products() {
   const outletContext = useOutletContext()
   const user = outletContext?.user

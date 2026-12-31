@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from 'react'
 import { useOutletContext } from 'react-router'
+import { API_BASE_URL } from './config'
 import {
   Table,
   Tag,
@@ -56,7 +57,7 @@ function Users() {
 
     try {
       const response = await axios.get(
-  'http://127.0.0.1:8000/users/',
+  `${API_BASE_URL}/users/`,
   {
     params: {
       search: search,
@@ -113,7 +114,7 @@ setTotalUsers(response.data.total_users)
 
     try {
       const response = await axios.put(
-        `http://127.0.0.1:8000/users/${selectedUser.id}`,
+        `${API_BASE_URL}/users/${selectedUser.id}`,
         null,
         {
           params: {
@@ -160,7 +161,7 @@ setTotalUsers(response.data.total_users)
 
     try {
       await axios.delete(
-        `http://127.0.0.1:8000/users/${userId}`,
+        `${API_BASE_URL}/users/${userId}`,
         {
           headers: {
             Authorization: `Bearer ${token}`

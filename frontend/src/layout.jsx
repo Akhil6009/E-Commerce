@@ -7,6 +7,7 @@ import axios from 'axios'
 import Navbar from './navbar'
 import Sidebar from './Sidebar'
 import { setProfile, clearProfile } from './store/profileSlice'
+import { API_BASE_URL } from './config'
 
 const { Content } = AntLayout
 
@@ -29,8 +30,7 @@ function Layout() {
       }
 
       try {
-        const response = await axios.get(
-          'http://127.0.0.1:8000/pages/profile',
+        const response = await axios.get(`${API_BASE_URL}/pages/profile`,
           {
             headers: {
               Authorization: `Bearer ${token}`

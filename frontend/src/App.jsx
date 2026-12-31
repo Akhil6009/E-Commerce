@@ -7,7 +7,7 @@ import axios from 'axios'
 import Layout from './layout'
 import { useDispatch, useSelector } from 'react-redux'
 import { setProfile, updateProfile } from './store/profileSlice'
-
+import { API_BASE_URL } from './config'
 import ProtectedRoute from './ProtectedRoute'
 import Users from './users'
 import Products from'./products'
@@ -118,7 +118,7 @@ function Signup() {
         }
 
         await axios.post(
-          'http://127.0.0.1:8000/auth/signup',
+          `${API_BASE_URL}/auth/signup`,
           payload
         )
 
@@ -332,7 +332,7 @@ function Login() {
 
       try {
         const response = await axios.post(
-          'http://127.0.0.1:8000/auth/login',
+          `${API_BASE_URL}/auth/login`,
           {
     ...values
 
@@ -459,7 +459,7 @@ function Dashboard() {
         const token = localStorage.getItem('access_token')
 
         const response = await axios.get(
-          'http://127.0.0.1:8000/pages/profile',
+          `${API_BASE_URL}/pages/profile`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -526,7 +526,7 @@ function Profile() {
         const token = localStorage.getItem('access_token')
 
         const response = await axios.get(
-          'http://127.0.0.1:8000/pages/profile',
+          `${API_BASE_URL}/pages/profile`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -609,7 +609,7 @@ function Profile() {
       const token = localStorage.getItem('access_token')
 
       const response = await axios.put(
-        'http://127.0.0.1:8000/pages/profile',
+        `${API_BASE_URL}/pages/profile`,
         payload,
         {
           headers: {
